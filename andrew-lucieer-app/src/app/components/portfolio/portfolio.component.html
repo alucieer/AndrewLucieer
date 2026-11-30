@@ -19,38 +19,42 @@
                         </div>
                     </header>
                     <div class="generator-gallery">
-<details><summary>Give the skill a mockup</summary>
-<app-portfolio-image
-                            src="/images/portfolio/generator-prompt.jpeg"
-                            alt="Claude Code input showing the /generate-from-mockup command with nine parameters, one per line: Figma URL placeholder, component destination, component type set to dialog, component purpose, launch site path, validation rule, success interaction, and launch function name."
-                            caption="One command generates a dialog from a mockup. The prompt gives the skill a Figma link, where the component lives, where it launches from, and plain-language rules for validation and success feedback. Setting componentType=dialog loads a dialog-specific skill, so the shell, accessibility wiring, and build rules come from the design system instead of being restated in every prompt."
-                            [width]="602"
-                            [height]="314">
+                        <details>
+                            <summary>Give the skill a mockup</summary>
+                            <app-portfolio-image
+                                src="/images/portfolio/generator-prompt.jpeg"
+                                alt="Claude Code input showing the /generate-from-mockup command with one parameter per line: Figma URL placeholder, component destination, component type set to dialog, component purpose, launch site path, validation rule, success interaction, and launch function name."
+                                caption="One command generates a dialog from a mockup. The prompt gives the skill a Figma link, where the component lives, where it launches from, and plain-language rules for validation and success feedback. Setting componentType=dialog loads a dialog-specific skill, so the shell, accessibility wiring, and build rules come from the design system instead of being restated in every prompt."
+                                [width]="602"
+                                [height]="314">
+                            </app-portfolio-image>
+                        </details>
+                        <details open><summary>Compare the rendered dialog</summary>
+                        <app-portfolio-image
+                                src="/images/portfolio/generator-before-after.png"
+                                alt="Side-by-side Reject Billing dialogs, implementation on the left and Figma mockup on the right. Both show a title, close button, instructions, a required comment field with a 0 of 2500 character count, a Cancel text button, a See Detail Items outlined button, and a disabled Reject button."
+                                caption="Implementation (left) and Figma mockup (right). The remaining differences are deliberate. The instruction text uses the app's existing translation string instead of the mockup's line breaks, and body padding follows the design system's dialog spec. Instead of silently overriding either, the skill flagged both in its report for me to review."
+                                fullSrc="/images/portfolio/generator-before-after-full.png"
+                                fullLinkLabel="View full-size dialog comparison"
+                                [width]="980"
+                                [height]="405">
                         </app-portfolio-image>
-</details>
-<details open><summary>Compare the rendered dialog</summary>
-<app-portfolio-image
-                            src="/images/portfolio/generator-before-after.jpeg"
-                            alt="Side-by-side Reject Billing dialogs, implementation on the left and Figma mockup on the right. Both show a title, close button, instructions, a required comment field with a 0 of 2500 character count, a Cancel text button, a See Detail Items outlined button, and a disabled Reject button. The only visible difference is where the instruction text wraps."
-                            caption="Implementation (left) and Figma mockup (right). The remaining differences are deliberate. The instruction text uses the app's existing translation string instead of the mockup's line breaks, and body padding follows the design system's dialog spec. Instead of silently overriding either, the skill flagged both in its report for me to review."
-                            [width]="980"
-                            [height]="406">
-                        </app-portfolio-image>
-</details>
-<details><summary>Inspect the mapping and decisions</summary>
-<app-portfolio-image
+                    </details>
+                    <details>
+                        <summary>Inspect the mapping and decisions</summary>
+                        <app-portfolio-image
                             src="/images/portfolio/generator-component-map.png"
                             alt="Generated report from the skill with four sections: decisions to check, files changed, a static spec check listing font sizes, weights, and spacing, and a component map table matching each Figma element to the design-system component used."
                             caption="The skill's report maps each Figma element to a design-system component and explains why. It also lists decisions it couldn't make on its own, such as an unspecified button behavior, a missing API call, and an uncommitted edit that removed an existing button."
                             [width]="783"
                             [height]="1114">
                         </app-portfolio-image>
-</details>
-<details>
-  <summary>See what the verification stage checks</summary>
-  <p>The skill checks dialog naming, close-button labels, required markers, and compile and runtime errors. It uses those results to revise the implementation and leaves unspecified product behavior for a person to decide.</p>
-</details>
-</div>
+                    </details>
+                    <details>
+                        <summary>See what the verification stage checks</summary>
+                        <p>The skill checks dialog naming, close-button labels, required markers, and compile and runtime errors. It uses those results to revise the implementation and leaves unspecified product behavior for a person to decide.</p>
+                    </details>
+                    </div>
                 </article>
             </mat-card-content>
         </mat-card>
@@ -81,6 +85,7 @@
                             fullSrc="/images/portfolio/light-dark-mode-full.jpeg"
                             alt="Form components shown side by side in light and dark mode, including text fields with error and focus states, selects, and a multiselect."
                             caption="The same components in light and dark mode, with error, focus, and disabled states carried across both themes. Theming is driven by CSS custom properties, and apps that don't need dark mode can disable it with a Sass flag, so those styles are never generated at build time. While preparing this image, I found and fixed a contrast issue in the dark mode error state; both themes now pass WAVE contrast checks."
+                            fullLinkLabel="View full-size light and dark mode comparison"
                             [width]="2000"
                             [height]="867">
                         </app-portfolio-image>
@@ -131,6 +136,7 @@
                         <app-portfolio-image
                             src="/images/portfolio/sidesheet-before.jpeg"
                             fullSrc="/images/portfolio/sidesheet-before-full.jpeg"
+                            fullLinkLabel="View full-size side sheet before remediation"
                             alt="Settings side sheet before remediation, with numbered markers on unlabeled toggles, unlabeled drag handles, and a low-contrast close button."
                             caption="Before: WAVE reports 4 errors and 1 contrast error in the dashboard settings side sheet. The toggles have no labels (1), the drag handles are empty buttons (2), and the close button has very low contrast (3). Numbered markers added to link each WAVE-reported error to its location."
                             [width]="2000"
@@ -152,6 +158,7 @@
                         <app-portfolio-image
                             src="/images/portfolio/sidesheet-after.jpeg"
                             fullSrc="/images/portfolio/sidesheet-after-full.jpeg"
+                            fullLinkLabel="View full-size side sheet after remediation"
                             alt="Settings side sheet after remediation, with WAVE reporting 0 errors and the original branded styling unchanged."
                             caption="After: a fresh Claude Code session using my skill fixed all 4 errors and the contrast issue in one pass, with no manual edits. The toggles and drag handles now have labels, and the close button meets contrast requirements, with the branded styling unchanged. This was the third attempt; earlier runs exposed gaps that I fixed in the skill itself."
                             [width]="2000"
@@ -161,7 +168,7 @@
                         <app-portfolio-image
                             src="/images/portfolio/skill-verification-diff.jpeg"
                             alt="Diff adding a verification gate to the Claude skill that requires runtime-bound ARIA attributes to use attr. binding and be confirmed in the rendered DOM."
-                            caption="The check I added to the skill after attempt 2. A missing <code>attr.</code> prefix on an <code>aria-label</code> binding compiles cleanly but never reaches the rendered DOM. The skill now confirms the attribute in the DOM, not just in the template. Each failure became a named check for future runs."
+                            caption="After attempt 2, I added a check for the rendered control's <code>aria-label</code>. The skill now checks its value, not just whether the template contains a binding."
                             [width]="1416"
                             [height]="758">
                         </app-portfolio-image>

@@ -21,20 +21,21 @@ a {
     }
 }
 
-code {
-
-}
-
 figcaption {
   border-left: 2px solid var(--mat-sys-primary);
   max-width: 960px;
   margin: 1.3rem 0 0;
   padding-left: 1.15rem;
-  font-size: 1.25rem;
+  font-size: 1rem;
 
     p {
         margin: 0;
-        font-size: .98rem;
+        font-size: 1rem;
         line-height: 1.7;
+    }
+
+    .full-size-link {
+        margin-top: 10px;
+        font-size: 1rem;
     }
 }

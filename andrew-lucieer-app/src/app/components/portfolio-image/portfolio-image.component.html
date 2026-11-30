@@ -1,9 +1,18 @@
 <figure class="case-figure">
-    <a [href]="fullSrc ?? src">
-        <img loading="lazy" decoding="async" [src]="src"
+    <a [href]="src">
+        <img loading="lazy" 
+             decoding="async" 
+             [src]="src"
              [alt]="alt"
              [attr.width]="width" 
              [attr.height]="height" />
     </a>
-    <figcaption [innerHTML]="caption"></figcaption>
+
+    <figcaption>
+        <div [innerHTML]="caption"></div>
+
+        @if (fullSrc) {
+            <a [href]="fullSrc" class="full-size-link">{{ fullLinkLabel }}</a>
+        }
+    </figcaption>
 </figure>

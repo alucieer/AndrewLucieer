@@ -9,6 +9,7 @@ import { Component, Input, numberAttribute } from '@angular/core';
 export class PortfolioImageComponent {
   @Input({ required: true }) src!: string;
   @Input() fullSrc?: string;
+  @Input() fullLinkLabel?: string;
   @Input({ required: true }) alt!: string;
   @Input() caption = '';
   @Input({ transform: numberAttribute }) width?: number;

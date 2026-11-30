@@ -40,9 +40,15 @@ body {
   background: var(--mat-sys-surface);
 }
 
-a { color: var(--mat-sys-primary); text-underline-offset: .2em; }
+a { 
+  color: var(--mat-sys-primary); 
+  text-underline-offset: .2em; 
+  font-weight: 600;
+}
 
-button, select, input { font: inherit; }
+button, select, input { 
+  font: inherit; 
+}
 
 //Keyboard focus outlines
 .cdk-keyboard-focused.mat-mdc-select,
@@ -157,6 +163,6 @@ p { overflow-wrap: anywhere; }
 }
 
 //Prevent focus from being obscured by sticky header after auto-scrolling
-html {
+html  {
   scroll-padding-top: var(--sticky-header-height);
 }
