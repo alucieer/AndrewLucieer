@@ -31,23 +31,25 @@
                         </details>
                         <details open><summary>Compare the rendered dialog</summary>
                         <app-portfolio-image
-                                src="/images/portfolio/generator-before-after.png"
+                                src="/images/portfolio/generator-before-after-preview.webp"
                                 alt="Side-by-side Reject Billing dialogs, implementation on the left and Figma mockup on the right. Both show a title, close button, instructions, a required comment field with a 0 of 2500 character count, a Cancel text button, a See Detail Items outlined button, and a disabled Reject button."
-                                caption="Implementation (left) and Figma mockup (right). The remaining differences are deliberate. The instruction text uses the app's existing translation string instead of the mockup's line breaks, and body padding follows the design system's dialog spec. Instead of silently overriding either, the skill flagged both in its report for me to review."
-                                fullSrc="/images/portfolio/generator-before-after-full.png"
+                                caption="The skill generated the Angular dialog (left) from the Figma mockup (right) using the app’s design-system components."
+                                fullSrc="/images/portfolio/generator-before-after-full.webp"
                                 fullLinkLabel="View full-size dialog comparison"
                                 [width]="980"
-                                [height]="405">
+                                [height]="432">
                         </app-portfolio-image>
                     </details>
                     <details>
                         <summary>Inspect the mapping and decisions</summary>
                         <app-portfolio-image
-                            src="/images/portfolio/generator-component-map.png"
-                            alt="Generated report from the skill with four sections: decisions to check, files changed, a static spec check listing font sizes, weights, and spacing, and a component map table matching each Figma element to the design-system component used."
+                            src="/images/portfolio/generator-component-map-preview.webp"
+                            fullSrc="/images/portfolio/generator-component-map-full.webp"
+                            alt="Component map for the Reject Billing dialog. Each row pairs a Figma element with its design-system implementation: Cancel uses a text button, See Detail Items uses an outlined button, and Reject stays disabled until the form is valid."
                             caption="The skill's report maps each Figma element to a design-system component and explains why. It also lists decisions it couldn't make on its own, such as an unspecified button behavior, a missing API call, and an uncommitted edit that removed an existing button."
+                            fullLinkLabel="View the full generator report: decisions, spec checks, and component map"
                             [width]="783"
-                            [height]="1114">
+                            [height]="550">
                         </app-portfolio-image>
                     </details>
                     <details>
@@ -73,7 +75,7 @@
                     </header>
                     <div class="case-gallery">
                         <app-portfolio-image
-                            src="/images/portfolio/ds-buttons.png"
+                            src="/images/portfolio/ds-buttons.webp"
                             alt="Design system docs showing primary, outlined, text, and elevated button variants with disabled states."
                             caption="A design system app I built by hand and maintain across enterprise applications, with separate versions for Angular 21+ and legacy apps still being upgraded. It extends Angular Material with branded themes and variants Material doesn't provide, like small buttons applied with a single class. Each component links to its code, Figma source, and the Angular Material API reference. It's also the guardrail system for the featured generator skill."
                             [width]="1461"
